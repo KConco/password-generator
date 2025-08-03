@@ -12,28 +12,32 @@ type PasswordControlsProps = {
   onGeneratePassword: () => void;
 };
 
-export default function PasswordControls(props: PasswordControlsProps): JSX.Element {
-  const { 
-    passwordLength, 
-    setPasswordLength, 
-    includeUppercase, 
-    setIncludeUppercase, 
-    includeNumbers, 
-    setIncludeNumbers, 
-    includeSymbols, 
+export default function PasswordControls(
+  props: PasswordControlsProps,
+): JSX.Element {
+  const {
+    passwordLength,
+    setPasswordLength,
+    includeUppercase,
+    setIncludeUppercase,
+    includeNumbers,
+    setIncludeNumbers,
+    includeSymbols,
     setIncludeSymbols,
-    onGeneratePassword
+    onGeneratePassword,
   } = props;
 
   return (
     <div className="controls">
       <div className="control-group">
-        <label htmlFor="length">Password Length: <span>{passwordLength}</span></label>
-        <input 
-          id="length" 
-          type="range" 
-          min="6" 
-          max="20" 
+        <label htmlFor="length">
+          Password Length: <span>{passwordLength}</span>
+        </label>
+        <input
+          id="length"
+          type="range"
+          min="6"
+          max="20"
           value={passwordLength}
           onChange={(e) => setPasswordLength(Number(e.target.value))}
         />
@@ -41,9 +45,9 @@ export default function PasswordControls(props: PasswordControlsProps): JSX.Elem
 
       <div className="control-group">
         <label htmlFor="uppercase">
-          <input 
-            id="uppercase" 
-            type="checkbox" 
+          <input
+            id="uppercase"
+            type="checkbox"
             checked={includeUppercase}
             onChange={(e) => setIncludeUppercase(e.target.checked)}
           />
@@ -53,9 +57,9 @@ export default function PasswordControls(props: PasswordControlsProps): JSX.Elem
 
       <div className="control-group">
         <label htmlFor="numbers">
-          <input 
-            id="numbers" 
-            type="checkbox" 
+          <input
+            id="numbers"
+            type="checkbox"
             checked={includeNumbers}
             onChange={(e) => setIncludeNumbers(e.target.checked)}
           />
@@ -65,9 +69,9 @@ export default function PasswordControls(props: PasswordControlsProps): JSX.Elem
 
       <div className="control-group">
         <label htmlFor="symbols">
-          <input 
-            id="symbols" 
-            type="checkbox" 
+          <input
+            id="symbols"
+            type="checkbox"
             checked={includeSymbols}
             onChange={(e) => setIncludeSymbols(e.target.checked)}
           />
@@ -75,7 +79,9 @@ export default function PasswordControls(props: PasswordControlsProps): JSX.Elem
         </label>
       </div>
 
-      <button className="generate-btn" onClick={onGeneratePassword}>Generate Password</button>
+      <button className="generate-btn" onClick={onGeneratePassword}>
+        Generate Password
+      </button>
     </div>
   );
 }

@@ -31,10 +31,16 @@ export default function App(): JSX.Element {
     setPassword(newPassword);
   };
 
+  const handleCopyPassword = async () => {
+    if (password) {
+      await navigator.clipboard.writeText(password);
+    }
+  };
+
   return (
     <div className="container">
       <h1>Password Generator</h1>
-      <PasswordDisplay password={password} />
+      <PasswordDisplay password={password} onCopy={handleCopyPassword} />
       <PasswordControls
         passwordLength={passwordLength}
         setPasswordLength={setPasswordLength}

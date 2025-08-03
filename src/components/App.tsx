@@ -69,9 +69,11 @@ export default function App(): JSX.Element {
         setIncludeNumbers={setIncludeNumbers}
         includeSymbols={includeSymbols}
         setIncludeSymbols={setIncludeSymbols}
-        onGeneratePassword={handleGeneratePassword}
       />
       <StrengthIndicator strength={strength} />
+      <button className="generate-btn" onClick={handleGeneratePassword}>
+        Generate Password
+      </button>
     </div>
   );
 }

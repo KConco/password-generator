@@ -1,0 +1,11 @@
+# Ignore build output
+dist
+
+# Ignore dependencies
+node_modules
+
+# Ignore package manager lock files
+package-lock.json
+
+# Ignore markdown files
+*.md

@@ -3,6 +3,11 @@ import '../App.css';
 import type { JSX } from 'react';
 import { useEffect, useState } from 'react';
 
+import {
+  calculateStrength,
+  generatePassword,
+  type Strength,
+} from '../utils/password';
 import PasswordControls from './PasswordControls';
 import PasswordDisplay from './PasswordDisplay';
 import StrengthIndicator from './StrengthIndicator';
@@ -13,40 +18,26 @@ export default function App(): JSX.Element {
   const [includeUppercase, setIncludeUppercase] = useState(true);
   const [includeNumbers, setIncludeNumbers] = useState(true);
   const [includeSymbols, setIncludeSymbols] = useState(false);
-  const [strength, setStrength] = useState<'weak' | 'medium' | 'strong'>('weak');
+  const [strength, setStrength] = useState<Strength>('weak');
 
   useEffect(() => {
-    const calculateStrength = () => {
-      let score = 0;
-      if (passwordLength >= 8) score++;
-      if (passwordLength >= 12) score++;
-      if (includeUppercase) score++;
-      if (includeNumbers) score++;
-      if (includeSymbols) score++;
-
-      if (score >= 4) return 'strong';
-      if (score >= 2) return 'medium';
-      return 'weak';
-    };
-    setStrength(calculateStrength());
+    setStrength(
+      calculateStrength({
+        length: passwordLength,
+        includeUppercase,
+        includeNumbers,
+        includeSymbols,
+      }),
+    );
   }, [passwordLength, includeUppercase, includeNumbers, includeSymbols]);
 
   const handleGeneratePassword = () => {
-    const lowerCaseChars = 'abcdefghijklmnopqrstuvwxyz';
-    const upperCaseChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-    const numberChars = '0123456789';
-    const symbolChars = '!@#$%^&*()_+-=[]{};:,.<>/?';
-
-    let charPool = lowerCaseChars;
-    if (includeUppercase) charPool += upperCaseChars;
-    if (includeNumbers) charPool += numberChars;
-    if (includeSymbols) charPool += symbolChars;
-
-    let newPassword = '';
-    for (let i = 0; i < passwordLength; i++) {
-      const randomIndex = Math.floor(Math.random() * charPool.length);
-      newPassword += charPool[randomIndex];
-    }
+    const newPassword = generatePassword({
+      length: passwordLength,
+      includeUppercase,
+      includeNumbers,
+      includeSymbols,
+    });
     setPassword(newPassword);
   };
 

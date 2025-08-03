@@ -76,8 +76,6 @@ export default function PasswordControls(
           Include Symbols
         </label>
       </div>
-
-      
     </div>
   );
 }

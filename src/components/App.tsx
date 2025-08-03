@@ -1,7 +1,7 @@
+import '../App.css';
+
 import type { JSX } from 'react';
 import { useEffect, useState } from 'react';
-
-import '../App.css';
 
 import PasswordControls from './PasswordControls';
 import PasswordDisplay from './PasswordDisplay';
@@ -13,7 +13,7 @@ export default function App(): JSX.Element {
   const [includeUppercase, setIncludeUppercase] = useState(true);
   const [includeNumbers, setIncludeNumbers] = useState(true);
   const [includeSymbols, setIncludeSymbols] = useState(false);
-  const [strength, setStrength] = useState('weak');
+  const [strength, setStrength] = useState<'weak' | 'medium' | 'strong'>('weak');
 
   useEffect(() => {
     const calculateStrength = () => {

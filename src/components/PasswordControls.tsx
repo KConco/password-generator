@@ -9,6 +9,7 @@ type PasswordControlsProps = {
   setIncludeNumbers: Dispatch<SetStateAction<boolean>>;
   includeSymbols: boolean;
   setIncludeSymbols: Dispatch<SetStateAction<boolean>>;
+  onGeneratePassword: () => void;
 };
 
 export default function PasswordControls(props: PasswordControlsProps): JSX.Element {
@@ -20,7 +21,8 @@ export default function PasswordControls(props: PasswordControlsProps): JSX.Elem
     includeNumbers, 
     setIncludeNumbers, 
     includeSymbols, 
-    setIncludeSymbols 
+    setIncludeSymbols,
+    onGeneratePassword
   } = props;
 
   return (
@@ -73,7 +75,7 @@ export default function PasswordControls(props: PasswordControlsProps): JSX.Elem
         </label>
       </div>
 
-      <button className="generate-btn">Generate Password</button>
+      <button className="generate-btn" onClick={onGeneratePassword}>Generate Password</button>
     </div>
   );
 }

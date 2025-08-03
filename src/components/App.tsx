@@ -12,6 +12,25 @@ export default function App(): JSX.Element {
   const [includeNumbers, setIncludeNumbers] = useState(true);
   const [includeSymbols, setIncludeSymbols] = useState(false);
 
+  const handleGeneratePassword = () => {
+    const lowerCaseChars = 'abcdefghijklmnopqrstuvwxyz';
+    const upperCaseChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const numberChars = '0123456789';
+    const symbolChars = '!@#$%^&*()_+-=[]{};:,.<>/?';
+
+    let charPool = lowerCaseChars;
+    if (includeUppercase) charPool += upperCaseChars;
+    if (includeNumbers) charPool += numberChars;
+    if (includeSymbols) charPool += symbolChars;
+
+    let newPassword = '';
+    for (let i = 0; i < passwordLength; i++) {
+      const randomIndex = Math.floor(Math.random() * charPool.length);
+      newPassword += charPool[randomIndex];
+    }
+    setPassword(newPassword);
+  };
+
   return (
     <div className="container">
       <h1>Password Generator</h1>
@@ -25,6 +44,7 @@ export default function App(): JSX.Element {
         setIncludeNumbers={setIncludeNumbers}
         includeSymbols={includeSymbols}
         setIncludeSymbols={setIncludeSymbols}
+        onGeneratePassword={handleGeneratePassword}
       />
       <StrengthIndicator />
     </div>

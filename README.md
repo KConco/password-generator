@@ -1,69 +1,72 @@
-# React + TypeScript + Vite
+# Генератор паролей
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Это простое веб-приложение, созданное с использованием React и Vite, которое генерирует надежные пароли на основе заданных пользователем критериев. Оно позволяет пользователям указывать длину пароля, включать заглавные буквы, цифры и специальные символы, а также предоставляет визуальный индикатор надежности пароля.
 
-Currently, two official plugins are available:
+## Возможности
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Динамическая генерация паролей на основе длины (от 6 до 20 символов) и типов символов.
+- Визуальный индикатор надежности пароля (слабый, средний, сильный).
+- Копирование сгенерированного пароля в буфер обмена с визуальной обратной связью.
+- Адаптивный и чистый пользовательский интерфейс.
 
-## Expanding the ESLint configuration
+## Используемые технологии
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **React 19:** Библиотека JavaScript для создания пользовательских интерфейсов.
+- **Vite:** Быстрый инструмент сборки для современных веб-проектов.
+- **TypeScript:** Надмножество JavaScript, добавляющее статическую типизацию.
+- **ESLint:** Для статического анализа кода и обеспечения его качества, включая доступность (`eslint-plugin-jsx-a11y`) и сортировку импортов (`eslint-plugin-simple-import-sort`).
+- **Prettier:** Для единообразного форматирования кода.
+- **Vitest:** Быстрый фреймворк для модульного тестирования основной логики.
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Начало работы
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+Следуйте этим шагам, чтобы запустить проект на вашем локальном компьютере.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Предварительные требования
+
+Убедитесь, что у вас установлены Node.js (рекомендуется LTS версия) и npm.
+
+### Установка
+
+1.  Клонируйте репозиторий:
+    ```bash
+    git clone <repository-url>
+    cd <repo-name>
+    ```
+2.  Установите зависимости:
+    ```bash
+    npm install
+    ```
+
+### Запуск приложения
+
+Чтобы запустить сервер разработки:
+
+```bash
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Это откроет приложение в вашем браузере, обычно по адресу `http://localhost:5173/`.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Запуск тестов
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Чтобы запустить модульные тесты для логики генерации и расчета надежности пароля:
+
+```bash
+npm run test
 ```
+
+### Проверка стилей
+
+Чтобы запустить линтер и проверить код на соответствие стилю:
+
+```bash
+npm run lint
+```
+
+Чтобы отформатировать код с помощью Prettier:
+
+```bash
+npm run format
+```
+

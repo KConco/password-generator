@@ -1,5 +1,7 @@
 import type { JSX } from 'react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+
+import '../App.css';
 
 import PasswordControls from './PasswordControls';
 import PasswordDisplay from './PasswordDisplay';
@@ -11,6 +13,23 @@ export default function App(): JSX.Element {
   const [includeUppercase, setIncludeUppercase] = useState(true);
   const [includeNumbers, setIncludeNumbers] = useState(true);
   const [includeSymbols, setIncludeSymbols] = useState(false);
+  const [strength, setStrength] = useState('weak');
+
+  useEffect(() => {
+    const calculateStrength = () => {
+      let score = 0;
+      if (passwordLength >= 8) score++;
+      if (passwordLength >= 12) score++;
+      if (includeUppercase) score++;
+      if (includeNumbers) score++;
+      if (includeSymbols) score++;
+
+      if (score >= 4) return 'strong';
+      if (score >= 2) return 'medium';
+      return 'weak';
+    };
+    setStrength(calculateStrength());
+  }, [passwordLength, includeUppercase, includeNumbers, includeSymbols]);
 
   const handleGeneratePassword = () => {
     const lowerCaseChars = 'abcdefghijklmnopqrstuvwxyz';
@@ -52,7 +71,7 @@ export default function App(): JSX.Element {
         setIncludeSymbols={setIncludeSymbols}
         onGeneratePassword={handleGeneratePassword}
       />
-      <StrengthIndicator />
+      <StrengthIndicator strength={strength} />
     </div>
   );
 }

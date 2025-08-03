@@ -17,7 +17,7 @@ export default function PasswordDisplay({
     setIsCopied(true);
     setTimeout(() => {
       setIsCopied(false);
-    }, 2000); // Reset after 2 seconds
+    }, 1500);
   };
 
   return (

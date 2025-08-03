@@ -1,0 +1,23 @@
+.strength-indicator .bars {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.strength-indicator .bar {
+  width: 20px;
+  height: 30px;
+  background-color: #eee;
+  border: 1px solid #ccc;
+}
+
+.strength-indicator .bar.weak {
+  background-color: #e74c3c; /* red */
+}
+
+.strength-indicator .bar.medium {
+  background-color: #f1c40f; /* yellow */
+}
+
+.strength-indicator .bar.strong {
+  background-color: #2ecc71; /* green */
+}
